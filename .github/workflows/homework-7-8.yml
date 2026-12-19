@@ -1,0 +1,33 @@
+name: Homework 7 and 8
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.11'
+            node: 22
+          - python: '3.14'
+            node: 24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: |
+          node practices/n8n/build.mjs
+          git diff --exit-code -- practices/practice_07.1 practices/practice_07.2
+          node --test practices/n8n/test.mjs
+      - working-directory: practices/practice_08
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          python -m pytest -q
+          python mutation_check.py

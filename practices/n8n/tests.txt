@@ -1,0 +1,22 @@
+✔ 7.1 · Review wiring (1.09625ms)
+✔ 7.2 · Triage wiring (0.154ms)
+✔ 7.2 · Classifier wiring (0.061584ms)
+✔ 7.2 · Weekly wiring (0.171375ms)
+✔ 7.2 · Optional sandbox fix wiring (0.103834ms)
+✔ PR events and commands use distinct models and one durable key (0.169417ms)
+✔ unrelated events and untrusted commands are ignored (0.074166ms)
+✔ one inline comment per hunk including deletion-only anchor (0.401417ms)
+✔ issue opened, first contributor and confidence boundary (1.059042ms)
+✔ invalid, uncertain or missing output escalates (0.309167ms)
+✔ weekly totals count unique issues and flag truncated pages (0.281291ms)
+✔ delta includes disappearing authors, first week has no baseline, HTML escapes text (0.228834ms)
+✔ optional sandbox fix accepts only the expected source and reviewed SHA (0.640666ms)
+✔ welcome only for confident first reports, estimates complexity separately (0.26675ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.346417

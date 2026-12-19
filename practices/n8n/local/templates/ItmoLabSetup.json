@@ -1,0 +1,235 @@
+{
+  "id": "ItmoLabSetup",
+  "name": "7 · Create local tables",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow"
+  },
+  "nodes": [
+    {
+      "name": "Setup",
+      "id": "setup-trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "setup-itmo-webhook",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "LOCAL_ROUTE_PLACEHOLDER-setup",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "name": "reviews",
+      "id": "reviews",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "reviews",
+        "columns": {
+          "column": [
+            {
+              "name": "lookup",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "name": "issues",
+      "id": "issues",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "issues",
+        "columns": {
+          "column": [
+            {
+              "name": "lookup",
+              "type": "string"
+            },
+            {
+              "name": "issue_id",
+              "type": "string"
+            },
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "string"
+            },
+            {
+              "name": "complexity",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "name": "weeks",
+      "id": "weeks",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "weeks",
+        "columns": {
+          "column": [
+            {
+              "name": "lookup",
+              "type": "string"
+            },
+            {
+              "name": "snapshot",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "name": "Baseline",
+      "id": "sample",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "weeks"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lookup",
+              "condition": "eq",
+              "keyValue": "={{ 'daniilantonovv/ITMOv2#' + $now.startOf('week').minus({weeks:2}).toISODate() }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lookup": "={{ 'daniilantonovv/ITMOv2#' + $now.startOf('week').minus({weeks:2}).toISODate() }}",
+            "snapshot": "{\"synthetic\": true, \"types\": {\"bug\": 2, \"task\": 1, \"feature\": 0, \"needs-triage\": 0}, \"authors\": {\"demo\": 3}, \"total\": 3}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lookup",
+              "displayName": "lookup",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "snapshot",
+              "displayName": "snapshot",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Setup": {
+      "main": [
+        [
+          {
+            "node": "reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "reviews": {
+      "main": [
+        [
+          {
+            "node": "issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "issues": {
+      "main": [
+        [
+          {
+            "node": "weeks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "weeks": {
+      "main": [
+        [
+          {
+            "node": "Baseline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
