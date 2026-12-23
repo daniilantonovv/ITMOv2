@@ -119,3 +119,15 @@ test('welcome only for confident first reports, estimates complexity separately'
   assert.equal(decide('?',.3).welcome,false);
   assert.equal(decide('?',.3).complexity,'unknown');
 });
+
+test('weekly AI input distinguishes the previous count from an equal-sized increase',()=>{
+  const current={types:{bug:1,task:1,feature:1,'needs-triage':1},authors:{demo:4},total:4};
+  const previous={types:{bug:0,task:0,feature:0,'needs-triage':0},authors:{},total:0};
+  const diff=f.compare(current,{snapshot:JSON.stringify(previous)})[0].json;
+  assert.match(diff.facts,/Total: increased from 0 to 4/);
+  assert.match(diff.facts,/bug: increased from 0 to 1/);
+  assert.doesNotMatch(diff.facts,/simulated/);
+  assert.match(f.compare(current,{} )[0].json.facts,/no prior baseline/);
+  assert.match(f.compare(previous,{snapshot:JSON.stringify({...current,synthetic:true})})[0].json.facts,/decreased from 4 to 0.*simulated/);
+  assert.match(node(weekly,'Summary').parameters.text,/\$json.facts/);
+});

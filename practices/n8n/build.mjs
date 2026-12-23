@@ -125,7 +125,7 @@ labels.forEach((label,i)=>{
 code('Stats',logic.weekly,"["+labels.map(l=>"$('"+l+"').first().json").join(',')+"], $('Period').first().json",6);
 table('Previous','weeks','get',JSON.stringify(repo+'#')+'+$json.previous',7);
 code('Delta',logic.compare,"$('Stats').first().json, $json",8);
-chain('Summary','=Напиши 2 предложения по-русски об изменениях числа новых Issues. Не придумывай причины. null означает нет базы сравнения. {{ JSON.stringify({types:$json.current.types,delta:$json.delta.types,total:$json.current.total,change:$json.delta.total}) }}',9);
+chain('Summary','=Write two short English sentences summarizing GitHub issues. State the total first, preserving the direction and counts. Summarize the categories next. Use only these facts, without speculating about causes. {{ $json.facts }}',9);
 code('HTML',logic.mail,"$('Delta').first().json, $json.text",10);
 const weekKey = JSON.stringify(repo+'#')+"+$('Stats').first().json.week";
 table('Save week','weeks','upsert',weekKey,11,0,{lookup:expr(weekKey),snapshot:expr("JSON.stringify($('Stats').first().json)")});

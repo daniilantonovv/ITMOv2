@@ -138,7 +138,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "return (function compare(current, row) {\n  const old = row.snapshot ? JSON.parse(row.snapshot) : null;\n  const delta = {};\n  for (const key of ['types','authors']) {\n    delta[key] = Object.fromEntries([...new Set([...Object.keys(current[key]),...Object.keys(old?.[key]||{})])]\n      .map(k => [k,old ? (Object.hasOwn(current[key],k) ? current[key][k] : 0) -\n        (Object.hasOwn(old[key],k) ? old[key][k] : 0) : null]));\n  }\n  delta.total = old ? current.total-old.total : null;\n  return [{json:{current,delta}}];\n})($('Stats').first().json, $json);"
+        "jsCode": "return (function compare(current, row) {\n  const old = row.snapshot ? JSON.parse(row.snapshot) : null;\n  const delta = {};\n  for (const key of ['types','authors']) {\n    delta[key] = Object.fromEntries([...new Set([...Object.keys(current[key]),...Object.keys(old?.[key]||{})])]\n      .map(k => [k,old ? (Object.hasOwn(current[key],k) ? current[key][k] : 0) -\n        (Object.hasOwn(old[key],k) ? old[key][k] : 0) : null]));\n  }\n  delta.total = old ? current.total-old.total : null;\n  // Give the model both absolute values. A delta is not a previous count.\n  const describe = (name,now,previous,change) => {\n    if (change === null) return name + ': ' + now + ' this week, no prior baseline.';\n    const direction = change > 0 ? 'increased' : change < 0 ? 'decreased' : 'unchanged';\n    return name + ': ' + direction + ' from ' + previous + ' to ' + now +\n      ' (change ' + (change > 0 ? '+' : '') + change + ').';\n  };\n  const facts = [describe('Total',current.total,old?.total,delta.total)];\n  for (const [label,count] of Object.entries(current.types))\n    facts.push(describe(label,count,old?.types[label] ?? 0,delta.types[label]));\n  if (old?.synthetic) facts.push('The previous week was simulated.');\n  return [{json:{current,delta,facts:facts.join(' ')}}];\n})($('Stats').first().json, $json);"
       },
       "position": [
         1920,
@@ -152,7 +152,7 @@
       "typeVersion": 1.7,
       "parameters": {
         "promptType": "define",
-        "text": "=Summarize weekly issue counts and changes in two concise English sentences. Previous week is simulated. Do not invent causes. {{ JSON.stringify($json.delta.types) }} Current: {{ JSON.stringify($json.current.types) }}",
+        "text": "=Write two short English sentences summarizing GitHub issues. State the total first, preserving the direction and counts. Summarize the categories next. Use only these facts, without speculating about causes. {{ $json.facts }}",
         "hasOutputParser": false,
         "batching": {
           "batchSize": 1,

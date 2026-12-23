@@ -107,7 +107,18 @@ export function compare(current, row) {
         (Object.hasOwn(old[key],k) ? old[key][k] : 0) : null]));
   }
   delta.total = old ? current.total-old.total : null;
-  return [{json:{current,delta}}];
+  // Give the model both absolute values. A delta is not a previous count.
+  const describe = (name,now,previous,change) => {
+    if (change === null) return name + ': ' + now + ' this week, no prior baseline.';
+    const direction = change > 0 ? 'increased' : change < 0 ? 'decreased' : 'unchanged';
+    return name + ': ' + direction + ' from ' + previous + ' to ' + now +
+      ' (change ' + (change > 0 ? '+' : '') + change + ').';
+  };
+  const facts = [describe('Total',current.total,old?.total,delta.total)];
+  for (const [label,count] of Object.entries(current.types))
+    facts.push(describe(label,count,old?.types[label] ?? 0,delta.types[label]));
+  if (old?.synthetic) facts.push('The previous week was simulated.');
+  return [{json:{current,delta,facts:facts.join(' ')}}];
 }
 
 export function mail({current,delta}, annotation) {
