@@ -1,0 +1,139 @@
+{
+  "executions": [
+    {
+      "id": 2,
+      "workflowId": "ItmoLabReview",
+      "status": "success",
+      "startedAt": "2026-12-19 12:05:08.938",
+      "stoppedAt": "2026-12-19 12:05:28.789",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Command",
+        "Only new PR",
+        "PR",
+        "Files",
+        "Blocks",
+        "Model",
+        "Review",
+        "Combine",
+        "Publish",
+        "Remember PR"
+      ],
+      "lastNodeExecuted": "Remember PR",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#9",
+        "other": false,
+        "model": "qwen3.5:4b"
+      },
+      "review": {
+        "commit_id": "f84dc7c408df8edcb022ed4346c3aaa1876be74a",
+        "event": "COMMENT",
+        "body": "AI · qwen3.5:4b",
+        "comments": [
+          {
+            "path": "demo/average.py",
+            "line": 1,
+            "side": "RIGHT",
+            "body": "**Риск:** В коде отсутствует проверка на пустой список (`len(prices) == 0`), что приведет к `ZeroDivisionError` при попытке вычисления среднего значения для пустых данных.\n\n**Исправление:** Добавить проверку перед делением:\n```python\ndef average(prices):\n    if not prices:\n        return 0 # или raise ValueError(\"Список не может быть пустым\")\n    return sum(prices) / len(prices)\n```"
+          },
+          {
+            "path": "demo/basket.py",
+            "line": 1,
+            "side": "RIGHT",
+            "body": "**Риск:** Отсутствие проверки на наличие данных в `items`. Если функция вызывается с пустым списком или некорректными данными, логика может вести себя предсказуемо (вернет 0), но в реальном бизнес-контексте это может скрывать ошибку ввода или привести к потере информации о том, что данные отсутствуют.\n\n**Исправление:** Добавить проверку на пустоту списка и вернуть понятное сообщение об ошибке или `None`.\n\n```python\ndef basket_total(items):\n    if not items:\n        return \"Нет товаров в корзине\"\n    return sum(price for price, quantity in items)\n```"
+          }
+        ]
+      },
+      "persisted": {
+        "lookup": "daniilantonovv/ITMOv2#9",
+        "model": "qwen3.5:4b",
+        "id": 1,
+        "createdAt": "2026-12-19T12:05:28.788Z",
+        "updatedAt": "2026-12-19T12:05:28.788Z"
+      }
+    },
+    {
+      "id": 15,
+      "workflowId": "ItmoLabReview",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:29.306",
+      "stoppedAt": "2026-12-19 12:07:29.331",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Command",
+        "Only new PR"
+      ],
+      "lastNodeExecuted": "Only new PR",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#9",
+        "other": false,
+        "model": "qwen3.5:4b"
+      }
+    },
+    {
+      "id": 16,
+      "workflowId": "ItmoLabReview",
+      "status": "success",
+      "startedAt": "2026-12-19 12:08:04.518",
+      "stoppedAt": "2026-12-19 12:08:32.662",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Command",
+        "PR",
+        "Files",
+        "Blocks",
+        "Model",
+        "Review",
+        "Combine",
+        "Publish",
+        "Remember PR"
+      ],
+      "lastNodeExecuted": "Remember PR",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#9",
+        "other": true,
+        "model": "gemma3:1b"
+      },
+      "review": {
+        "commit_id": "f84dc7c408df8edcb022ed4346c3aaa1876be74a",
+        "event": "COMMENT",
+        "body": "AI · gemma3:1b",
+        "comments": [
+          {
+            "path": "demo/average.py",
+            "line": 1,
+            "side": "RIGHT",
+            "body": "Okay, here's a review and fix:\n\n**Review:** The code is functionally correct, but lacks error handling. It doesn't check if the input `prices` list is empty.\n\n**Fix:** Add a check at the beginning of the `average` function to ensure `prices` is not empty before calculating the sum.\n\n**Code:**\n\n```python\ndef average(prices):\n    if not prices:\n        return 0  # Or raise an exception, depending on desired behavior\n    return sum(prices) / len(prices)\n```"
+          },
+          {
+            "path": "demo/basket.py",
+            "line": 1,
+            "side": "RIGHT",
+            "body": "Okay, here's the review:\n\n**Review:**\n\nThe code is functionally correct, but lacks a defensive check. It doesn't handle the case where `items` is empty.  **Fix:** Add a check at the beginning of `basket_total` to return 0 if `items` is empty, preventing a potential `TypeError`."
+          }
+        ]
+      },
+      "persisted": {
+        "lookup": "daniilantonovv/ITMOv2#9",
+        "model": "gemma3:1b",
+        "id": 1,
+        "createdAt": "2026-12-19T12:05:28.788Z",
+        "updatedAt": "2026-12-19T12:08:32.659Z"
+      }
+    }
+  ],
+  "tables": {
+    "reviews": [
+      {
+        "id": 1,
+        "lookup": "daniilantonovv/ITMOv2#9",
+        "model": "gemma3:1b",
+        "createdAt": "2026-12-19 12:05:28.788",
+        "updatedAt": "2026-12-19 12:08:32.659"
+      }
+    ]
+  }
+}

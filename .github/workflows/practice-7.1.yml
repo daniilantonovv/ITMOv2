@@ -1,0 +1,29 @@
+name: Practice 7.1
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.11'
+            node: 22
+          - python: '3.14'
+            node: 24
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: |
+          node practices/practice_07.1/build.mjs
+          git diff --exit-code -- practices/practice_07.1
+          node --test practices/practice_07.1/test.mjs
