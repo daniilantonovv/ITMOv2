@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подборки · ВкусВилл</title>
+<link rel="stylesheet" href="/static/bootstrap.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/search.js"></script>
+</head>
+<body>
+<header><div class="wrap d-flex align-items-center justify-content-between">
+<strong><span class="mark-leaf" aria-hidden="true"></span> Подборки</strong><span>ВкусВилл</span>
+</div></header>
+<main class="wrap">
+<h1>Что приготовим?</h1>
+<form novalidate>
+<label for="query" class="form-label">Название подборки</label>
+<div class="d-flex gap-2">
+<input id="query" class="form-control form-control-lg" type="search" required placeholder="Например, ужин" aria-describedby="hint">
+<button class="btn btn-success px-4">Найти</button>
+</div>
+<div role="alert" id="hint"></div>
+</form>
+<section aria-label="Результаты">
+<div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+<h2 role="status" class="m-0"></h2>
+<button class="btn btn-link" id="all" hidden>Все подборки</button>
+</div>
+<button class="btn btn-outline-success" id="retry" hidden>Повторить</button>
+<div id="items"></div>
+</section>
+</main>
+<template>
+<article class="card">
+<div class="d-flex align-items-center justify-content-between"><span class="badge rounded-pill"></span><span class="symbol" aria-hidden="true"></span></div>
+<h3></h3>
+<div class="d-flex align-items-baseline justify-content-between mt-auto"><strong></strong><span class="energy"></span></div>
+</article>
+</template>
+</body></html>
