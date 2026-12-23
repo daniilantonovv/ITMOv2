@@ -1,0 +1,716 @@
+{
+  "executions": [
+    {
+      "id": 3,
+      "workflowId": "ItmoLabIssues",
+      "status": "success",
+      "startedAt": "2026-12-19 12:05:29.630",
+      "stoppedAt": "2026-12-19 12:05:32.777",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Only new issue",
+        "Classifier",
+        "Decide",
+        "Type",
+        "needs-triage",
+        "Remember issue",
+        "New contributor"
+      ],
+      "lastNodeExecuted": "New contributor",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#10"
+      },
+      "decision": {
+        "label": "needs-triage",
+        "labels": [
+          "needs-triage"
+        ],
+        "number": 10,
+        "complexity": "unknown",
+        "welcome": false
+      }
+    },
+    {
+      "id": 4,
+      "workflowId": "ItmoLabClassifier",
+      "status": "success",
+      "startedAt": "2026-12-19 12:05:29.654",
+      "stoppedAt": "2026-12-19 12:05:31.599",
+      "nodes": [
+        "Input",
+        "Model",
+        "Schema",
+        "Classify",
+        "Normalize"
+      ],
+      "lastNodeExecuted": "Normalize",
+      "classifier": {
+        "error": "The AI model returned an empty response to the Structured Output Parser"
+      }
+    },
+    {
+      "id": 6,
+      "workflowId": "ItmoLabIssues",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:13.758",
+      "stoppedAt": "2026-12-19 12:07:16.412",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Only new issue",
+        "Classifier",
+        "Decide",
+        "Type",
+        "bug",
+        "Remember issue",
+        "New contributor"
+      ],
+      "lastNodeExecuted": "New contributor",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#10"
+      },
+      "decision": {
+        "label": "bug",
+        "labels": [
+          "bug"
+        ],
+        "number": 10,
+        "complexity": "M",
+        "welcome": false
+      }
+    },
+    {
+      "id": 7,
+      "workflowId": "ItmoLabClassifier",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:13.880",
+      "stoppedAt": "2026-12-19 12:07:15.175",
+      "nodes": [
+        "Input",
+        "Model",
+        "Schema",
+        "Classify",
+        "Normalize"
+      ],
+      "lastNodeExecuted": "Normalize",
+      "classifier": {
+        "output": {
+          "type": "bug",
+          "confidence": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "workflowId": "ItmoLabIssues",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:17.100",
+      "stoppedAt": "2026-12-19 12:07:20.181",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Only new issue",
+        "Classifier",
+        "Decide",
+        "Type",
+        "task",
+        "Remember issue",
+        "New contributor"
+      ],
+      "lastNodeExecuted": "New contributor",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#11"
+      },
+      "decision": {
+        "label": "task",
+        "labels": [
+          "task"
+        ],
+        "number": 11,
+        "complexity": "S",
+        "welcome": false
+      }
+    },
+    {
+      "id": 9,
+      "workflowId": "ItmoLabClassifier",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:17.123",
+      "stoppedAt": "2026-12-19 12:07:19.097",
+      "nodes": [
+        "Input",
+        "Model",
+        "Schema",
+        "Classify",
+        "Normalize"
+      ],
+      "lastNodeExecuted": "Normalize",
+      "classifier": {
+        "output": {
+          "type": "task",
+          "confidence": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "workflowId": "ItmoLabIssues",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:20.789",
+      "stoppedAt": "2026-12-19 12:07:23.807",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Only new issue",
+        "Classifier",
+        "Decide",
+        "Type",
+        "needs-triage",
+        "Remember issue",
+        "New contributor"
+      ],
+      "lastNodeExecuted": "New contributor",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#13"
+      },
+      "decision": {
+        "label": "needs-triage",
+        "labels": [
+          "needs-triage"
+        ],
+        "number": 13,
+        "complexity": "unknown",
+        "welcome": false
+      }
+    },
+    {
+      "id": 11,
+      "workflowId": "ItmoLabClassifier",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:20.806",
+      "stoppedAt": "2026-12-19 12:07:22.673",
+      "nodes": [
+        "Input",
+        "Model",
+        "Schema",
+        "Classify",
+        "Normalize"
+      ],
+      "lastNodeExecuted": "Normalize",
+      "classifier": {
+        "output": {
+          "type": "unknown",
+          "confidence": 0.5
+        }
+      }
+    },
+    {
+      "id": 12,
+      "workflowId": "ItmoLabIssues",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:24.609",
+      "stoppedAt": "2026-12-19 12:07:28.443",
+      "nodes": [
+        "GitHub",
+        "Event",
+        "Only new issue",
+        "Classifier",
+        "Decide",
+        "Type",
+        "feature",
+        "Remember issue",
+        "New contributor"
+      ],
+      "lastNodeExecuted": "New contributor",
+      "event": {
+        "key": "daniilantonovv/ITMOv2#12"
+      },
+      "decision": {
+        "label": "feature",
+        "labels": [
+          "feature"
+        ],
+        "number": 12,
+        "complexity": "M",
+        "welcome": false
+      }
+    },
+    {
+      "id": 13,
+      "workflowId": "ItmoLabClassifier",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:24.630",
+      "stoppedAt": "2026-12-19 12:07:27.137",
+      "nodes": [
+        "Input",
+        "Model",
+        "Schema",
+        "Classify",
+        "Normalize"
+      ],
+      "lastNodeExecuted": "Normalize",
+      "classifier": {
+        "output": {
+          "type": "feature",
+          "confidence": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "workflowId": "ItmoLabWeekly",
+      "status": "success",
+      "startedAt": "2026-12-19 12:07:25.595",
+      "stoppedAt": "2026-12-19 12:07:31.055",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Export for Gmail"
+      ],
+      "lastNodeExecuted": "Export for Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-07",
+          "end": "2026-12-13",
+          "previous": "2026-11-30",
+          "from": "2026-12-06T21:00:00Z",
+          "until": "2026-12-13T20:59:59Z",
+          "types": {
+            "bug": 0,
+            "task": 0,
+            "feature": 0,
+            "needs-triage": 0
+          },
+          "authors": {},
+          "total": 0
+        },
+        "delta": {
+          "types": {
+            "bug": -2,
+            "task": -1,
+            "feature": 0,
+            "needs-triage": 0
+          },
+          "authors": {
+            "demo": -3
+          },
+          "total": -3
+        }
+      },
+      "summary": "Compared to the previous simulated week, bug and task counts decreased by two and one respectively, while feature and needs-triage counts remained unchanged. Consequently, this week saw no new issues added across any category."
+    },
+    {
+      "id": 17,
+      "workflowId": "ItmoLabRecheck",
+      "status": "error",
+      "startedAt": "2026-12-23 11:54:54.759",
+      "stoppedAt": "2026-12-23 11:54:58.786",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous"
+      ],
+      "lastNodeExecuted": "Previous"
+    },
+    {
+      "id": 18,
+      "workflowId": "ItmoLabWeekly",
+      "status": "success",
+      "startedAt": "2026-12-23 11:55:42.804",
+      "stoppedAt": "2026-12-23 11:55:52.677",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Export for Gmail"
+      ],
+      "lastNodeExecuted": "Export for Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        }
+      },
+      "summary": "The weekly issue counts for bugs, tasks, features, and needs-triage remain unchanged at one each compared to the previous week. No simulated baseline is provided as requested."
+    },
+    {
+      "id": 19,
+      "workflowId": "ItmoLabWeekly",
+      "status": "success",
+      "startedAt": "2026-12-23 11:56:47.453",
+      "stoppedAt": "2026-12-23 11:56:52.883",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Export for Gmail"
+      ],
+      "lastNodeExecuted": "Export for Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
+      },
+      "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage."
+    },
+    {
+      "id": 20,
+      "workflowId": "ItmoLabAutoFix",
+      "status": "success",
+      "startedAt": "2026-12-23 12:04:30.418",
+      "stoppedAt": "2026-12-23 12:04:52.640",
+      "nodes": [
+        "GitHub",
+        "Read live bug",
+        "Request",
+        "Verify issue",
+        "Owner only",
+        "Base",
+        "Read",
+        "Patch",
+        "Branch",
+        "Commit",
+        "Open",
+        "Model",
+        "Check",
+        "Record",
+        "Refresh",
+        "Guard",
+        "Merge"
+      ],
+      "lastNodeExecuted": "Merge",
+      "repair": {
+        "issue": 1,
+        "pullRequest": 2,
+        "decision": "APPROVE",
+        "reviewedCommit": "6773344f213a6a1e79b64868802b06b345cf235e",
+        "guardCommit": "6773344f213a6a1e79b64868802b06b345cf235e",
+        "merged": true,
+        "mergeCommit": "ded5c780e1fca575dace12c45c0695a05fe645bd"
+      }
+    },
+    {
+      "id": 21,
+      "workflowId": "ItmoLabGmailTest",
+      "status": "error",
+      "startedAt": "2026-12-23 13:56:21.702",
+      "stoppedAt": "2026-12-23 13:56:35.907",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Gmail"
+      ],
+      "lastNodeExecuted": "Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
+      },
+      "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage."
+    },
+    {
+      "id": 22,
+      "workflowId": "ItmoLabGmailTest",
+      "status": "success",
+      "startedAt": "2026-12-23 13:58:10.880",
+      "stoppedAt": "2026-12-23 13:58:11.730",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Gmail"
+      ],
+      "lastNodeExecuted": "Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
+      },
+      "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage.",
+      "gmailAccepted": true
+    }
+  ],
+  "tables": {
+    "issues": [
+      {
+        "id": 1,
+        "lookup": "attempt1:ITMOv2#10",
+        "issue_id": "10",
+        "author": "daniilantonovv",
+        "created_at": "2026-12-19T12:04:27Z",
+        "complexity": "unknown",
+        "createdAt": "2026-12-19 12:05:32.772",
+        "updatedAt": "2026-12-19 12:05:32.772"
+      },
+      {
+        "id": 2,
+        "lookup": "daniilantonovv/ITMOv2#10",
+        "issue_id": "10",
+        "author": "daniilantonovv",
+        "created_at": "2026-12-19T12:04:27Z",
+        "complexity": "M",
+        "createdAt": "2026-12-19 12:07:16.408",
+        "updatedAt": "2026-12-19 12:07:16.408"
+      },
+      {
+        "id": 3,
+        "lookup": "daniilantonovv/ITMOv2#11",
+        "issue_id": "11",
+        "author": "daniilantonovv",
+        "created_at": "2026-12-19T12:04:28Z",
+        "complexity": "S",
+        "createdAt": "2026-12-19 12:07:20.175",
+        "updatedAt": "2026-12-19 12:07:20.175"
+      },
+      {
+        "id": 4,
+        "lookup": "daniilantonovv/ITMOv2#13",
+        "issue_id": "13",
+        "author": "daniilantonovv",
+        "created_at": "2026-12-19T12:04:30Z",
+        "complexity": "unknown",
+        "createdAt": "2026-12-19 12:07:23.802",
+        "updatedAt": "2026-12-19 12:07:23.802"
+      },
+      {
+        "id": 5,
+        "lookup": "daniilantonovv/ITMOv2#12",
+        "issue_id": "12",
+        "author": "daniilantonovv",
+        "created_at": "2026-12-19T12:04:29Z",
+        "complexity": "M",
+        "createdAt": "2026-12-19 12:07:28.437",
+        "updatedAt": "2026-12-19 12:07:28.437"
+      }
+    ],
+    "weeks": [
+      {
+        "id": 1,
+        "lookup": "daniilantonovv/ITMOv2#2026-11-30",
+        "snapshot": {
+          "synthetic": true,
+          "types": {
+            "bug": 2,
+            "task": 1,
+            "feature": 0,
+            "needs-triage": 0
+          },
+          "authors": {
+            "demo": 3
+          },
+          "total": 3
+        },
+        "createdAt": "2026-12-19 12:07:11.269",
+        "updatedAt": "2026-12-19 12:07:11.269"
+      },
+      {
+        "id": 2,
+        "lookup": "daniilantonovv/ITMOv2#2026-12-07",
+        "snapshot": {
+          "week": "2026-12-07",
+          "end": "2026-12-13",
+          "previous": "2026-11-30",
+          "from": "2026-12-06T21:00:00Z",
+          "until": "2026-12-13T20:59:59Z",
+          "types": {
+            "bug": 0,
+            "task": 0,
+            "feature": 0,
+            "needs-triage": 0
+          },
+          "authors": {},
+          "total": 0
+        },
+        "createdAt": "2026-12-19 12:07:31.052",
+        "updatedAt": "2026-12-19 12:07:31.052"
+      },
+      {
+        "id": 3,
+        "lookup": "daniilantonovv/ITMOv2#2026-12-14",
+        "snapshot": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "createdAt": "2026-12-23 11:55:52.673",
+        "updatedAt": "2026-12-23 13:56:35.349"
+      }
+    ]
+  }
+}
