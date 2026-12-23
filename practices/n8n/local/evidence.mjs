@@ -24,6 +24,18 @@ for (const row of db.prepare(`select id,workflowId,status,startedAt,stoppedAt,da
   if(get('Delta')) record.comparison=get('Delta');
   if(get('Summary')) record.summary=get('Summary').text;
   if(get('Remember PR')) record.persisted=get('Remember PR');
+  if (get('Verify issue')) {
+    record.repair = {
+      issue:get('Verify issue').number,
+      pullRequest:get('Open')?.number,
+      decision:get('Check')?.text,
+      reviewedCommit:get('Commit')?.commit?.sha,
+      guardCommit:get('Guard')?.sha,
+      merged:get('Merge')?.merged,
+      mergeCommit:get('Merge')?.sha
+    };
+  }
+  if (get('Gmail')?.id) record.gmailAccepted = true;
   executions.push(record);
 }
 const tables={};

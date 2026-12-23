@@ -594,6 +594,157 @@
         "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
       },
       "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage."
+    },
+    {
+      "id": 20,
+      "workflowId": "ItmoLabAutoFix",
+      "status": "success",
+      "startedAt": "2026-12-23 12:04:30.418",
+      "stoppedAt": "2026-12-23 12:04:52.640",
+      "nodes": [
+        "GitHub",
+        "Read live bug",
+        "Request",
+        "Verify issue",
+        "Owner only",
+        "Base",
+        "Read",
+        "Patch",
+        "Branch",
+        "Commit",
+        "Open",
+        "Model",
+        "Check",
+        "Record",
+        "Refresh",
+        "Guard",
+        "Merge"
+      ],
+      "lastNodeExecuted": "Merge",
+      "repair": {
+        "issue": 1,
+        "pullRequest": 2,
+        "decision": "APPROVE",
+        "reviewedCommit": "6773344f213a6a1e79b64868802b06b345cf235e",
+        "guardCommit": "6773344f213a6a1e79b64868802b06b345cf235e",
+        "merged": true,
+        "mergeCommit": "ded5c780e1fca575dace12c45c0695a05fe645bd"
+      }
+    },
+    {
+      "id": 21,
+      "workflowId": "ItmoLabGmailTest",
+      "status": "error",
+      "startedAt": "2026-12-23 13:56:21.702",
+      "stoppedAt": "2026-12-23 13:56:35.907",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Gmail"
+      ],
+      "lastNodeExecuted": "Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
+      },
+      "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage."
+    },
+    {
+      "id": 22,
+      "workflowId": "ItmoLabGmailTest",
+      "status": "success",
+      "startedAt": "2026-12-23 13:58:10.880",
+      "stoppedAt": "2026-12-23 13:58:11.730",
+      "nodes": [
+        "Manual",
+        "Period",
+        "bug",
+        "task",
+        "feature",
+        "needs-triage",
+        "Stats",
+        "Previous",
+        "Delta",
+        "Model",
+        "Summary",
+        "HTML",
+        "Save week",
+        "Gmail"
+      ],
+      "lastNodeExecuted": "Gmail",
+      "comparison": {
+        "current": {
+          "week": "2026-12-14",
+          "end": "2026-12-20",
+          "previous": "2026-12-07",
+          "from": "2026-12-13T21:00:00Z",
+          "until": "2026-12-20T20:59:59Z",
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "delta": {
+          "types": {
+            "bug": 1,
+            "task": 1,
+            "feature": 1,
+            "needs-triage": 1
+          },
+          "authors": {
+            "daniilantonovv": 4
+          },
+          "total": 4
+        },
+        "facts": "Total: increased from 0 to 4 (change +4). bug: increased from 0 to 1 (change +1). task: increased from 0 to 1 (change +1). feature: increased from 0 to 1 (change +1). needs-triage: increased from 0 to 1 (change +1)."
+      },
+      "summary": "GitHub issues totalled four, with one bug, one task, one feature, and one needing triage.",
+      "gmailAccepted": true
     }
   ],
   "tables": {
@@ -720,7 +871,7 @@
           "total": 4
         },
         "createdAt": "2026-12-23 11:55:52.673",
-        "updatedAt": "2026-12-23 11:56:52.879"
+        "updatedAt": "2026-12-23 13:56:35.349"
       }
     ]
   }

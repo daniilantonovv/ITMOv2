@@ -38,3 +38,13 @@ Run `python3 practices/n8n/local/replay.py setup` once. Pass issue/PR numbers or
 The [saved evidence](../evidence/executions.json) includes the first parser error and the corrected replay of #10. The initial local lookup was archived under attempt1:ITMOv2#10 before replay to keep the duplicate gate active. The first manual delivery had an empty last node, which led to an HTTP 500 after a successful label write. The local webhooks now return all entries, including an empty array when the final branch stops.
 
 [Sanitized local exports](templates) show the integration variant. The path is deliberately replaced with LOCAL_ROUTE_PLACEHOLDER. Regenerate with build.py to generate matching local routes and credential material. Never upload the generated credentials or unredacted variants.
+
+## December 23 live repair demonstration
+
+The isolated GitHub lab contained one synthetic function and an owner-created bug report. [The sanitized local workflow](templates/ItmoLabAutoFix.json) was started manually. It reads the live issue and uses the same repair, review and SHA check as the optional export. [Run 20](../evidence/executions.json) records the node sequence, PR, verdict, reviewed commit and merge SHA. The private repo is intentionally separate from the public assignment.
+
+[The repair adapter](repair_lab.py) only accepts the private lab, open issue 1, the original source bytes and a predefined edit. It verifies all four cases against the exact allowlisted function before and after the merge. A second run against the repaired main branch fails the original-file check. The model verdict is recorded as a COMMENT. It cannot grant an independent GitHub review approval or override required branch protections.
+
+[The Gmail demonstration template](templates/ItmoLabGmailTest.json) uses a Manual Trigger and a real Gmail node. The sanitized export omits the personal recipient, client secret and local route. Use an OAuth credential configured inside n8n. The non-mailing weekly replay remains separate.
+
+Enable Gmail API in the Google Cloud project that issued the OAuth client. Register the exact redirect URI shown by n8n, add the sender as a test user if required, and authorize the Gmail account inside n8n. Set the recipient and select the credential in the Gmail node. Run manually once and verify the inbox before retrying. [Execution 22](../evidence/screenshots/gmail-run.jpg) retried the failed send from run 21 after API activation. [Inbox proof](../evidence/screenshots/inbox.jpg) and [received HTML](../evidence/screenshots/message.jpg) show the December 14–20 report.

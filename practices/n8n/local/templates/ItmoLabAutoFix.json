@@ -1,0 +1,459 @@
+{
+  "name": "7.2 · Private repair demo",
+  "nodes": [
+    {
+      "name": "GitHub",
+      "id": "github",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        -480,
+        0
+      ]
+    },
+    {
+      "name": "Request",
+      "id": "request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return (function fixEvent({headers,body}, repo) {\n  if (headers['x-github-event'] !== 'issues' || body.action !== 'opened' ||\n      body.repository.full_name !== repo || body.sender.login !== body.repository.owner.login ||\n      body.issue.title !== '[autofix] average([]) must return 0' ||\n      !Number.isSafeInteger(body.issue.number)) return [];\n  return [{json:{branch:'codex/average-'+body.issue.number,number:body.issue.number}}];\n})({headers:{\"x-github-event\":\"issues\"},body:{action:\"opened\",sender:$json.user,issue:$json,repository:{full_name:\"daniilantonovv/itmo-n8n-repair-lab\",owner:{login:\"daniilantonovv\"}}}}, \"daniilantonovv/itmo-n8n-repair-lab\");"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "name": "Verify issue",
+      "id": "verify-issue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/issues/{{ $json.number }}",
+        "options": {}
+      },
+      "position": [
+        240,
+        180
+      ]
+    },
+    {
+      "name": "Owner only",
+      "id": "owner-only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return (function verify(issue, owner) {\n  if (issue.user.login !== owner || issue.state !== 'open' || issue.pull_request ||\n      issue.title !== '[autofix] average([]) must return 0') return [];\n  return [{json:issue}];\n})($json, \"daniilantonovv\");"
+      },
+      "position": [
+        480,
+        180
+      ]
+    },
+    {
+      "name": "Base",
+      "id": "base",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/git/ref/heads/main",
+        "options": {}
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "name": "Read",
+      "id": "read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/contents/demo/average.py?ref={{ $json.object.sha }}",
+        "options": {}
+      },
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "name": "Patch",
+      "id": "patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return (function fixFile(file) {\n  const before = 'def average(prices):\\n    return sum(prices) / len(prices)\\n';\n  const after = 'def average(prices):\\n    return sum(prices) / len(prices) if prices else 0\\n';\n  if (file.type !== 'file' || file.path !== 'demo/average.py' ||\n      Buffer.from(file.content,'base64').toString('utf8') !== before)\n    throw Error('Unsupported file version');\n  return [{json:{sha:file.sha,content:Buffer.from(after).toString('base64'),before,after}}];\n})($json);"
+      },
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "name": "Branch",
+      "id": "branch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/git/refs",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {ref:\"refs/heads/\"+$(\"Request\").first().json.branch,sha:$(\"Base\").first().json.object.sha} }}",
+        "options": {}
+      },
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "name": "Commit",
+      "id": "commit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/contents/demo/average.py",
+        "method": "PUT",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {message:\"Handle empty price list\",branch:$(\"Request\").first().json.branch,sha:$(\"Patch\").first().json.sha,content:$(\"Patch\").first().json.content} }}",
+        "options": {}
+      },
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "name": "Open",
+      "id": "open",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/pulls",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {title:\"Handle empty price list\",head:$(\"Request\").first().json.branch,base:\"main\",body:\"Fixes #\"+$(\"Request\").first().json.number} }}",
+        "options": {}
+      },
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "name": "Check",
+      "id": "check",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "parameters": {
+        "promptType": "define",
+        "text": "=Review this Python change. Require average([]) == 0 and unchanged nonempty averages. If no serious issue return exactly APPROVE, otherwise explain why. {{ JSON.stringify($(\"Patch\").first().json) }}",
+        "hasOutputParser": false,
+        "batching": {
+          "batchSize": 1,
+          "delayBetweenBatches": 200
+        }
+      },
+      "position": [
+        1920,
+        0
+      ]
+    },
+    {
+      "name": "Model",
+      "id": "model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "qwen3.5:4b"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "position": [
+        1920,
+        234
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "ItmoLocalModel01",
+          "name": "Local Ollama"
+        }
+      }
+    },
+    {
+      "name": "Record",
+      "id": "record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/pulls/{{ $(\"Open\").first().json.number }}/reviews",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {event:\"COMMENT\",body:$json.text,commit_id:$(\"Commit\").first().json.commit.sha} }}",
+        "options": {}
+      },
+      "position": [
+        2160,
+        0
+      ]
+    },
+    {
+      "name": "Refresh",
+      "id": "refresh",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/pulls/{{ $(\"Open\").first().json.number }}",
+        "options": {}
+      },
+      "position": [
+        2400,
+        0
+      ]
+    },
+    {
+      "name": "Guard",
+      "id": "guard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return (function approve(result, pr, commit) {\n  if (result.text?.trim() !== 'APPROVE' || pr.head.sha !== commit.commit.sha ||\n      pr.base.ref !== 'main' || pr.state !== 'open') return [];\n  return [{json:{number:pr.number,sha:pr.head.sha}}];\n})($('Check').first().json, $json, $('Commit').first().json);"
+      },
+      "position": [
+        2640,
+        0
+      ]
+    },
+    {
+      "name": "Merge",
+      "id": "merge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/pulls/{{ $json.number }}/merge",
+        "method": "PUT",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {sha:$json.sha,merge_method:\"squash\"} }}",
+        "options": {}
+      },
+      "position": [
+        2880,
+        0
+      ]
+    },
+    {
+      "name": "Read live bug",
+      "id": "read-live",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://127.0.0.1:18792/LOCAL_ROUTE_PLACEHOLDER/github/repos/daniilantonovv/itmo-n8n-repair-lab/issues/1",
+        "options": {}
+      },
+      "position": [
+        -220,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Check",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub": {
+      "main": [
+        [
+          {
+            "node": "Read live bug",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request": {
+      "main": [
+        [
+          {
+            "node": "Verify issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify issue": {
+      "main": [
+        [
+          {
+            "node": "Owner only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner only": {
+      "main": [
+        [
+          {
+            "node": "Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base": {
+      "main": [
+        [
+          {
+            "node": "Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read": {
+      "main": [
+        [
+          {
+            "node": "Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patch": {
+      "main": [
+        [
+          {
+            "node": "Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Branch": {
+      "main": [
+        [
+          {
+            "node": "Commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit": {
+      "main": [
+        [
+          {
+            "node": "Open",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open": {
+      "main": [
+        [
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check": {
+      "main": [
+        [
+          {
+            "node": "Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record": {
+      "main": [
+        [
+          {
+            "node": "Refresh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refresh": {
+      "main": [
+        [
+          {
+            "node": "Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guard": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read live bug": {
+      "main": [
+        [
+          {
+            "node": "Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "id": "ItmoLabAutoFix"
+}

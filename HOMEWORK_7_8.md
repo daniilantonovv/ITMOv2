@@ -6,12 +6,12 @@
 
 Three assignments cover a pull request reviewer, issue triage with weekly reporting, and a working search interface. **All 15 workflow tests and five browser tests passed.** The browser mutation test also detected the deliberately removed error message.
 
-| Assignment | Maximum | Verified outcome | Evidence still needed |
+| Assignment | Maximum | Verified outcome | Verification |
 |---|---:|---|---|
-| 7.1 · Review | 12 | Two distinct models posted four inline comments. A repeated primary command stopped before inference. | Executions and reviews table screenshots |
-| 7.2 · Support | 16 | Four correct labels, an invoked classifier, two real weeks, a saved comparison and an AI summary. The earlier report arrived in Gmail. | Direct Gmail-node delivery, execution, table and inbox screenshots |
-| 8 · Frontend | 12 | Real API search, prototype, seven screenshots, accessibility checks, five passing tests and a mutation check. | No known missing deliverable |
-| Optional repair | +10 | Restricted workflow and guard tests. | No live repair or merge demonstrated |
+| 7.1 · Review | 12 | Two distinct models posted four inline comments. A repeated primary command stopped before inference. | [Run 16](practices/n8n/evidence/screenshots/run-16.jpg) and [review key](practices/n8n/evidence/screenshots/reviews.jpg) |
+| 7.2 · Support | 16 | Four correct labels, an invoked classifier, two real weeks, a saved comparison and an AI summary. The Gmail node delivered the latest report. | [Run 22](practices/n8n/evidence/screenshots/gmail-run.jpg) and [received report](practices/n8n/evidence/screenshots/message.jpg) |
+| 8 · Frontend | 12 | Real API search, prototype, seven screenshots, accessibility checks, five passing tests and a mutation check. | See screen evidence and test results |
+| Optional repair | +10 | One fixture repaired, reviewed and squash-merged in a private repository. | [Run 20](practices/n8n/evidence/screenshots/run-20.jpg) and four fixture checks |
 
 The figures are rubric maxima. **No grade is claimed.** Both 7.x rubrics require real execution evidence and award points sequentially. Missing proof for one step can affect later steps. Practice 8 awards criteria separately, with passing client tests required for its test section.
 
@@ -19,7 +19,7 @@ The figures are rubric maxima. **No grade is claimed.** Both 7.x rubrics require
 
 On December 19 a temporary [course webhook](https://n8n-itmo.cyrweb.ru/workflow/VtwTAQWfokO1hQ2e/executions/10259) received genuine GitHub deliveries. Authenticated GitHub CLI retrieved them for replay into local n8n 2.50.16. This kept GitHub credentials and Ollama on the Mac. The course log proves receipt. The local execution records show which nodes ran and which results reached GitHub. The temporary webhook was removed and the receiver unpublished.
 
-The [redacted records](practices/n8n/evidence/executions.json) contain execution IDs and native Data Table rows. [Local templates](practices/n8n/local/templates) document the variants used for testing. The [course templates](practices/n8n/README.md) require credentials before activation. In particular, the local report path exports HTML for delivery. It does not execute the course Gmail node.
+The [redacted records](practices/n8n/evidence/executions.json) contain execution IDs and native Data Table rows. [Local templates](practices/n8n/local/templates) document the variants used for testing. The [course templates](practices/n8n/README.md) require credentials before activation. The [manual Gmail workflow](practices/n8n/local/templates/ItmoLabGmailTest.json) sent the report from local n8n. The course schedule remains inactive.
 
 ---
 
@@ -104,10 +104,10 @@ The issues table stores the repository-qualified key, issue number, author, crea
 |---|---:|---|
 | 4 · Schedule and API | 2 | The export schedules 09:00 Monday in Europe/Moscow with `0 9 * * MON`. Runs 14 and 19 exercised the permitted manual path. Each made four live searches. No scheduled firing is claimed. |
 | 5 · Grouping | 2 | Run 19 grouped four unique issue IDs by type and author. The author total was four. Its change was +4. |
-| 6 · Gmail delivery | 2 | [December 7–13 HTML](practices/n8n/evidence/weekly.html) reached the connected Gmail inbox via the Gmail connector. The direct n8n Gmail node still needs OAuth and a live send. |
+| 6 · Gmail delivery | 2 | [December 7–13 HTML](practices/n8n/evidence/weekly.html) reached the connected Gmail inbox via the Gmail connector. On December 23, run 22 delivered the December 14–20 report via the n8n Gmail node. |
 | 7 · Data Table | 1 | The weeks table contains three dated snapshots. Only the earliest is simulated. Recomputing December 14 updates the same row. |
-| 8 · Comparison | 2 | The delivered message showed 0 versus 3, Δ −3. The second manual report shows 4 versus 0, Δ +4. That second report was generated locally and was not sent. |
-| 9 · AI commentary | 2 | The Basic LLM Chain summarized counts and changes. Run 19 produced an accurate category breakdown. The original received message also contained an AI section. |
+| 8 · Comparison | 2 | The delivered message showed 0 versus 3, Δ −3. The second manual report shows 4 versus 0, Δ +4. The inbox copy confirms both the total and the change. |
+| 9 · AI commentary | 2 | The Basic LLM Chain summarized counts and changes. Run 19 produced an accurate category breakdown. The December 23 inbox copy includes the four-category summary. |
 
 ## How to verify the result
 
@@ -207,16 +207,70 @@ The revised [comparison code](practices/n8n/logic.mjs) computes direction and su
 
 ## Optional automatic repair · 10 points
 
-The [disabled experiment](practices/practice_07.2/optional-fix.json) accepts one owner-reported empty-average bug. It rechecks the issue and exact file contents, builds a change on a separate branch, requests review and checks the head SHA before a squash request. The workflow rejects unsupported source versions, non-approval and changed commits. Only the local guard tests ran. The fixture on PR #9 was left unmerged. General bug repair and a live merge remain unverified.
+The [disabled experiment](practices/practice_07.2/optional-fix.json) accepts one owner-reported empty-average bug. It rechecks the issue and exact file contents, builds a change on a separate branch, requests review and checks the head SHA before a squash request. The workflow rejects unsupported source versions, non-approval and changed commits. [Run 20](practices/n8n/evidence/executions.json) started manually and fetched private lab issue #1. The [local workflow](practices/n8n/local/templates/ItmoLabAutoFix.json) created PR #2. Qwen returned APPROVE as a review comment, not a GitHub approving review. The guard matched reviewed commit 6773344. GitHub confirmed squash merge ded5c78 to the private main branch and closed the issue. [The lab adapter](practices/n8n/local/repair_lab.py) checked empty, singleton, regular and negative inputs before and after the merge. The course PR #9 stayed unmerged. Arbitrary repairs were outside this test.
 
-## Evidence needed before claiming full credit
+## Delivery verification and operating limits
 
-1. Capture the local Executions views for review runs 2, 15 and 16, classifier pairs 6–13 and weekly runs 14 and 19. Include the reviews row and the weeks table. Local owner setup remained incomplete during verification. The JSON is an audit record, not an Executions screenshot.
-2. Connect Gmail OAuth in n8n and demonstrate a direct Gmail-node send. The December 19 message was verified in the connected inbox as HTML with tables and commentary. A received-message screenshot is still missing. No second email was sent during the recheck.
-3. Before unattended operation, select credentials and model IDs, import the updated weekly export and verify the welcome link. Concurrent arrivals may pass the deduplication check before the first write. The snapshot upsert also does not prevent duplicate mail on a rerun.
+Run 21 stopped at Gmail with HTTP 403. Google accepted OAuth but the project had the Gmail API disabled. After activation, run 22 retried only the failed step. Gmail returned a message ID. The inbox contained one matching HTML message with two tables and the Qwen summary.
+
+Before unattended operation, select credentials and model IDs, import the updated weekly export and verify the welcome link. Concurrent arrivals may pass the deduplication check before the first write. The snapshot upsert also does not prevent duplicate mail on a rerun.
 
 ## Sources and interpretation
 
 The recheck covered the [root README](README.md), the three assignment READMEs and extracted text from 16 tracked PDF/PPTX decks totaling 625 pages and slides, including alternate formats. The key rubrics are practice 7.1 page 24, practice 7.2 pages 23–24 and [lecture 8 page 53](lections/lection_8_Al%20engineering%20tools.pdf). Graphics-only material was not individually audited.
 
 The final practice rubrics determine the checklist. The 7.2 agenda also mentions PR lifecycle workflows, which the final grading table omits. Root-level PR filtering, ticket complexity and a CI matrix are covered separately. The course upstream remained at f1fcdd2. All submission changes stay on the homework branch.
+
+---
+
+# Execution evidence · Review and repair
+
+The three runs below concern PR #9. Run 15 stopped after the lookup. The alternate model in run 16 updated the same key. The repair in run 20 used a separate private repository.
+
+| 2 · Qwen | 15 · Repeat | 16 · Gemma | 20 · Repair |
+| --- | --- | --- | --- |
+| ![run-2](practices/n8n/evidence/screenshots/run-2.jpg) | ![run-15](practices/n8n/evidence/screenshots/run-15.jpg) | ![run-16](practices/n8n/evidence/screenshots/run-16.jpg) | ![run-20](practices/n8n/evidence/screenshots/run-20.jpg) |
+
+## Data Tables
+
+| Review key | Issue keys | Weekly snapshots |
+| --- | --- | --- |
+| ![reviews](practices/n8n/evidence/screenshots/reviews.jpg) | ![issues](practices/n8n/evidence/screenshots/issues.jpg) | ![weeks](practices/n8n/evidence/screenshots/weeks.jpg) |
+
+The first issue row preserves the parser failure on #10. Only the four repository-qualified rows count toward the report. The first weekly row is a simulated baseline. The other two contain live GitHub results. [Full row values and execution records](practices/n8n/evidence/executions.json) are available alongside the [original screenshots](practices/n8n/evidence/screenshots).
+
+---
+
+# Execution evidence · Issue classification
+
+Each column pairs a parent workflow with its classifier. The columns follow execution order. Each classifier returns a type and confidence to the parent, which decides whether to comment.
+
+## Parent workflows
+
+| 6 · #10 bug | 8 · #11 task | 10 · #13 triage | 12 · #12 feature |
+| --- | --- | --- | --- |
+| ![run-6](practices/n8n/evidence/screenshots/run-6.jpg) | ![run-8](practices/n8n/evidence/screenshots/run-8.jpg) | ![run-10](practices/n8n/evidence/screenshots/run-10.jpg) | ![run-12](practices/n8n/evidence/screenshots/run-12.jpg) |
+
+## Classifier sub-workflows
+
+| 7 · Bug | 9 · Task | 11 · Unknown | 13 · Feature |
+| --- | --- | --- | --- |
+| ![run-7](practices/n8n/evidence/screenshots/run-7.jpg) | ![run-9](practices/n8n/evidence/screenshots/run-9.jpg) | ![run-11](practices/n8n/evidence/screenshots/run-11.jpg) | ![run-13](practices/n8n/evidence/screenshots/run-13.jpg) |
+
+---
+
+# Delivery evidence · Weekly report
+
+The first two runs used the manual statistics path. The third panel shows Gmail accepting the retry after API activation. The red entry records the earlier failure.
+
+| 14 · December 7–13 | 19 · December 14–20 | 22 · Gmail delivery |
+| --- | --- | --- |
+| ![run-14](practices/n8n/evidence/screenshots/run-14.jpg) | ![run-19](practices/n8n/evidence/screenshots/run-19.jpg) | ![gmail-run](practices/n8n/evidence/screenshots/gmail-run.jpg) |
+
+## Received in Gmail
+
+![inbox](practices/n8n/evidence/screenshots/inbox.jpg)
+
+![message](practices/n8n/evidence/screenshots/message.jpg)
+
+The inbox row and body show the same reporting period. The crops omit the account address and unrelated mail. Search highlights come from Gmail.
